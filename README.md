@@ -14,6 +14,12 @@ Protect files. Revoke devices. Recover from interrupted rotations. Verify the ev
 
 </div>
 
+## Two-minute recovery demo
+
+Open the [visual simulator](#3-optional-visual-simulator), select **Crash before commit**, and click **Run actual test**. The fixture interrupts a worker while it is staging a key rotation, then restarts the worker. In **Observed replay**, look for three results: key version 1 survives, the revoked device is denied, and the teammate can still read through both workers.
+
+Repeat with **Crash after commit** to see version 2 survive the restart. The [scenario walkthrough](#try-the-visual-simulator) describes what to check in the execution trail and evidence inspector.
+
 ## 1. Official automated assessment (start here)
 
 **For organizers and testers:** Run the official toolkit against `track4_service.py`.
