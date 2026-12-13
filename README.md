@@ -16,9 +16,13 @@ Protect files. Revoke devices. Recover from interrupted rotations. Verify the ev
 
 ## Two-minute recovery demo
 
+The [recovery checks](https://github.com/viveksarathe/devforge-key-identity-guard/actions/workflows/recovery.yml) run the application suite and reviewer regressions on pull requests.
+
 Open the [visual simulator](#3-optional-visual-simulator), select **Crash before commit**, and click **Run actual test**. The fixture interrupts a worker while it is staging a key rotation, then restarts the worker. In **Observed replay**, look for three results: key version 1 survives, the revoked device is denied, and the teammate can still read through both workers.
 
 Repeat with **Crash after commit** to see version 2 survive the restart. The [scenario walkthrough](#try-the-visual-simulator) describes what to check in the execution trail and evidence inspector.
+
+Vivek Sarathe contributed the [quick recovery walkthrough](https://github.com/viveksarathe/devforge-key-identity-guard/commit/afaa416).
 
 ## 1. Official automated assessment (start here)
 
